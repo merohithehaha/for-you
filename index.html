@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>For You 🙂</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Swanky+and+Moo+Moo&family=The+Girl+Next+Door&display=swap" rel="stylesheet">
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            background: #0f172a;
+            color: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            font-family: 'The Girl Next Door', cursive;
+            overflow: hidden;
+        }
+
+        .main{
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .maintitle{
+            font-family: "The Girl Next Door", cursive;
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #f472b6;
+        }
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #c-btn{
+            font-family: "Swanky and Moo Moo", cursive;
+            background: #ff8fa3;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        #c-btn:hover{
+            background: #ff6b81;
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(244, 114, 182, 0.4);
+        }
+
+        .maybebtn{
+            font-family: "Swanky and Moo Moo", cursive;
+            background: #94a3b8;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .maybebtn:hover{
+            background: #94a3b8;
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(2, 106, 124, 0.4);
+        }
+        
+        p{
+            font-size: 20px;
+            min-height: 60px;
+        }
+        #rose {
+            margin: auto;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 5px;
+        }
+
+        #rose img {
+            width: 75px;
+            height: 75px;
+        }
+
+        /* when shown */
+        #rose.show {
+            opacity: 1;
+            transform: translateY(0);
+            width: 75px;
+            height: 75px;
+        }
+
+        /* float animation ONLY on image */
+        #rose.show img {
+            animation: float 2s ease-in-out infinite;
+            filter: invert(1);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            p {
+                font-size: 18px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            button {
+                font-size: 13px;
+                padding: 10px 16px;
+            }
+
+            .main {
+                padding: 15px;
+            }
+        }
+    </style>
+  </head>
+  <body>
+    <div class="main">
+        <h1 class="maintitle">"Hey...👋"</h1>
+        <p id="message"></p>
+        <button type="button" id="c-btn" onclick="nextStep()">Continue 🙂</button>
+        <div id="rose">
+            <img src="rosee.png" alt="rose">
+        </div>
+    </div>
+    </div>
+    <audio id="bgm" loop>
+        <source src="bg.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+        const messages = [
+            "I made something small for you... don't judge me🙂",
+            "I didn't really know how to say this normally....",
+            "So my nerdy brain thought I'd do it like this 😁",
+            "but yeah....",
+            "I think you're really pretty. 😍",
+            "Like... actually really pretty. 👌",
+            "the kind of pretty that makes people look twice without realizing it.",
+            "And your eyes too... 🫠",
+            "there's something about them.",
+            "I didn't plan to notice it this much but yeah... 😌",
+            "Also... there's something I've been meaning to say.",
+            "You might not realize it...",
+            "but your voice is honestly one of my favorite things about you. 😍",
+            "it's weird how the things you underestimate",
+            "are the things I notice the most",
+            "Okay that sounded way smoother in my head. 😞",
+            "But yeah....",
+            "I just feel happy and enjoy talking and listening to you.",
+            "and I think you're really special 🫶",
+            "Okay random question… did this make you smile a little? 🙂",
+            "Did this?"
+        ];
+
+        let index = 0;
+        const textElement = document.getElementById("message");
+        const btn = document.getElementById("c-btn");
+        let audio = document.getElementById("bgm");
+        let audioStarted = false;
+
+        function typeText(text, i = 0) {
+            btn.style.visibility = "hidden";
+
+            if (i < text.length) {
+                textElement.innerHTML += text.charAt(i);
+                setTimeout(() => typeText(text, i + 1), 50);
+            } else {
+                btn.style.visibility = "visible";
+
+            }
+        }
+
+        function nextStep() {
+            if (!audioStarted) {
+                audioStarted = true;
+                audio.volume = 0.3;
+
+                audio.load();
+
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        console.log("Audio blocked until interaction");
+                    });
+                }
+            }
+            if (index === messages.length - 1) {
+                textElement.innerHTML = messages[index];
+
+                btn.innerText = "yes 🙂";
+                
+                btn.onclick = () => {
+                    showFinalResponse(true);
+                };
+
+                const noBtn = document.createElement("button");
+                noBtn.classList.add("maybebtn");
+                noBtn.innerText = "maybe 😄";
+
+                noBtn.onclick = () => {
+                    showFinalResponse(false);
+                };
+
+                btn.parentNode.appendChild(noBtn);
+
+                return;
+            }
+            if (index < messages.length) {
+                textElement.innerHTML = "";
+                typeText(messages[index]);
+                index++;
+
+                if (index === messages.length) {
+                    btn.innerText = "answer 🙂";
+                }
+            }
+        }
+
+        function showFinalResponse(smile) {
+
+            btn.style.display = "none";
+
+            const extraBtn = document.querySelectorAll("button")[1];
+            if (extraBtn) extraBtn.remove();
+
+            textElement.innerHTML = "";
+
+            let finalText = "";
+
+            if (smile) {
+                finalText = "Yippe! I just wanted to make you smile a little. 🙂";
+            } else {
+                finalText = "I still think it did 😄";
+            }
+
+            typeText(finalText);
+
+            setTimeout(() => {
+                document.getElementById("rose").classList.add("show");
+            }, 1500);
+        }
+
+        typeText(messages[index]);
+        index++;
+    </script>
+  </body>
+</html>
